@@ -1,0 +1,106 @@
+﻿@charset "utf-8";
+
+/*
+   New Perspectives on HTML5 and CSS3, 7th Edition
+   Tutorial 2
+   Case Problem 4
+   
+   The Great Lakescape Lodge Layout Styles
+   Filename: lake_layout.css
+
+*/
+
+
+/* Structural Styles */
+
+body {
+	margin: 0 auto;
+	width: 100%;
+	max-width: 1020px;
+	min-width: 640px;
+	display: grid; /* 页面整体设为 Grid 容器 */
+	grid-template-columns: 1fr; /* 单列布局（纵向排列所有区块） */
+	gap: 0; /* 区块额外间距，保持原布局紧凑性 */
+}
+
+body > header > img {
+	width: 100%;
+	display: block;
+	margin: 0;
+}
+
+/* 新增内容区网格容器（替代浮动实现左右分栏） */
+.content-grid {
+	display: grid;
+	grid-template-columns: 70% 24%; /* 保留原宽度比例（70% + 24%） */
+	column-gap: 4%; /* 保留原 4% 间距（替代原 margin-right） */
+}
+
+body > section#leftcol {
+	width: 100%; /* 占满所在网格列 */
+	margin: 0; /* 清除原浮动相关 margin */
+}
+
+body > section#rightcol {
+	width: 100%; /* 占满所在在网格列 */
+	margin: 0; /* 清除原浮动相关 margin */
+}
+
+footer {
+	width: 100%;
+}
+
+/* 保持原盒模型设置不变 */
+address, article, aside, blockquote, body, cite, 
+div, dl, dt, dd, em, figcaption, figure, footer, 
+h1, h2, h3, h4, h5, h6, header, html, img, 
+li, main, nav, ol, p, section, span, ul {
+
+   -webkit-box-sizing: border-box;
+   -moz-box-sizing: border-box;
+   box-sizing: border-box;  
+}
+
+
+/* Header Navigation（Grid 替代表格布局） */
+
+header > nav {
+	display: grid;
+	width: 100%;
+}
+
+header > nav > ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); /* 平均分配列宽 */
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+
+header > nav > ul > li {
+	text-align: center; /* 保留原居中对齐 */
+}
+
+header > nav a {
+	display: block;
+	width: 100%; /* 保留原链接占满单元格设置 */
+}
+
+
+/* Section Layout（Grid 替代左侧栏内部浮动） */
+
+section#leftcol {
+	display: grid;
+	grid-template-columns: 42% 42%; /* 保留原 42% 宽度 */
+	column-gap: 5%; /* 合并原 2.5% + 2.5% 左右 margin 为间距 */
+	padding: 0 2.5%; /* 保留原左右 2.5% 边距 */
+}
+
+section#leftcol aside {
+	margin: 0 0 20px 0; /* 仅保留底部 20px 间距 */
+}
+
+section#leftcol img {
+	width: 100%;
+	display: block;
+}

@@ -1,0 +1,183 @@
+﻿@charset "UTF-8"; /* 3.a: Define stylesheet character encoding */
+
+/* 3.b: Import web font - CacChampagne */
+@font-face {
+  font-family: 'CacChampagne'; 
+  src: url('cac_champagne.woff') format('woff'),
+       url('cac_champagne.ttf') format('truetype'); 
+  font-weight: normal; 
+  font-style: normal; 
+}
+
+/* 3.b: Import web font - DobkinPlain */
+@font-face {
+  font-family: 'DobkinPlain'; 
+  src: url('DobkinPlain.woff') format('woff'),
+       url('DobkinPlain.ttf') format('truetype');
+  font-weight: normal; 
+  font-style: normal; 
+}
+
+/* Apply web font to headings (3.b) */
+h1, h2 {
+  font-family: 'CacChampagne', serif;
+}
+
+/* 3.c: Set bg/text colors (hex + color name) */
+body {
+  background-color: #1b1a1a; /* Dark bg */
+  color: #fdfdfd; /* Light text */
+  margin: 0; /* Reset default margin */
+}
+
+/* Navigation bar styles */
+nav {
+  background-color: rgb(83, 20, 92); /* Dark brown bg (RGB) */
+  color: rgb(226, 217, 217); /* Light gray text (RGB) */
+}
+
+/* Main heading styles */
+h1 {
+  color: #f3f3f3; /* Light gray text (hex) */
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Footer styles */
+footer {
+  background-color: #333; /* Dark gray bg (hex) */
+  color: white; /* White text (color name) */
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* 3.d: Apply semi-transparent color (RGBA) */
+.notes {
+  background-color: rgba(255, 255, 255, 0.8); /* White (80% opacity) */
+  padding: 15px;
+  margin: 20px auto;
+  width: 80%;
+  border-left: 3px solid #8b4513; /* Brown left border */
+}
+
+/* 3.e: Nested elements - Links inside nav */
+nav a {
+  color: #ffd700; /* Gold text */
+  text-decoration: none; /* Remove underline */
+  padding: 8px 12px; /* Clickable area padding */
+}
+
+/* 3.e: Child elements - Direct li of ul */
+ul > li {
+  list-style-type: none;
+  margin: 2px 1px; /* Vertical spacing */
+}
+
+/* 3.e: ID selector - Upcoming events section */
+#upcoming {
+  border: 1px solid #8b4513; /* Brown border */
+  padding: 15px;
+  margin: 20px 5%;
+  background-color: #fffbf5; /* Light beige bg */
+}
+
+/* 3.f: Custom list markers - Events list */
+#upcoming ul {
+  list-style: none;
+  padding-left: 0;
+}
+#upcoming ul li {
+  padding-left: 25px;
+  position: relative;
+}
+#upcoming ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%; /* Circular marker */
+  background-color: #8b4513; /* Brown fill */
+}
+
+/* 3.g: Pseudo-class - Nav link hover state */
+nav a:hover {
+  background-color: #5a2e10; /* Dark brown bg */
+  color: white; /* White text */
+  border-radius: 4px; /* Rounded corners */
+}
+
+/* 3.g: Pseudo-class - First child of events list */
+#upcoming ul li:first-child {
+  font-weight: bold; /* Bold text */
+  color: #8b4513; /* Brown text */
+}
+
+/* 3.g: Pseudo-element - First line of intro paragraph */
+.intro::first-line {
+  font-weight: bold;
+  font-size: 1.1em; /* 10% larger */
+  color: #8b4513; /* Brown text */
+}
+
+/* 3.g: Pseudo-element - Decorative icon before h3 */
+h3::before {
+  content: "📌 "; /* Icon content */
+  color: #8b4513; /* Brown icon */
+}
+
+/* 3.h: Container styles - Center & limit width */
+.container {
+  width: 80%;
+  max-width: 1200px; /* Max width */
+  margin: 0 auto; /* Horizontal center */
+  padding: 0 15px; /* Left/right padding */
+}
+
+/* 3.h: Nav padding - Control nav height */
+nav ul {
+  list-style: none;
+  padding: 12px 0; /* Vertical padding */
+  margin: 0;
+  text-align: center; /* Center nav items */
+}
+
+/* 3.h: Heading margins - Separate elements */
+h2, h3 {
+  margin-top: 30px; /* Top spacing */
+  margin-bottom: 15px; /* Bottom spacing */
+  color: #8b4513; /* Brown text */
+}
+
+/* 3.h: Paragraph styles - Improve readability */
+p {
+  line-height: 1.6; /* Line height */
+  margin: 10px 0; /* Vertical spacing */
+}
+
+/* 3.i: Generate content - Footer copyright */
+footer .copyright::after {
+  content: " | 2024 Great Lakescape Lodge. All Rights Reserved.";
+  font-size: 0.9em; /* 10% smaller */
+  color: #f5f2e9; /* Light beige text */
+}
+
+/* 3.i: Generate content - New feature label */
+.new::before {
+  content: "[New!] "; /* New feature tag */
+  color: #d9534f; /* Red text */
+  font-weight: bold;
+}
+
+/*
+   New Perspectives on HTML5 and CSS3, 7th Edition
+   Tutorial 2
+   Case Problem 4
+   
+   Great Lakescape Lodge Style Sheet
+   Author: Wang Yixu
+   Date:2025/9/26 
+   
+   Filename: lake_styles.css
+*/
